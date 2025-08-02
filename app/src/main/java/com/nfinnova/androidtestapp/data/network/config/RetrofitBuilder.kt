@@ -6,6 +6,7 @@ import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
+import okhttp3.logging.HttpLoggingInterceptor.Level.BODY
 import retrofit2.Retrofit
 import java.util.concurrent.TimeUnit
 
@@ -19,7 +20,7 @@ class RetrofitBuilder(
 
     private val okHttpClient: OkHttpClient by lazy {
         OkHttpClient.Builder()
-            .addInterceptor(HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BODY))
+            .addInterceptor(HttpLoggingInterceptor().setLevel(BODY))
             .addInterceptor(connectivityInterceptor)
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)
@@ -29,6 +30,7 @@ class RetrofitBuilder(
     }
 
     private val contentType = JSON_FILE_TYPE.toMediaType()
+
     private val json = Json {
         ignoreUnknownKeys = true
         coerceInputValues = true
