@@ -4,6 +4,7 @@ import com.nfinnova.androidtestapp.data.network.services.github.models.GithubRep
 import com.nfinnova.androidtestapp.data.network.services.github.models.GithubRepoResponse
 import com.nfinnova.androidtestapp.data.network.services.github.models.GithubTagResponse
 import com.nfinnova.androidtestapp.data.network.services.github.models.GithubUserResponse
+import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Path
 
@@ -12,22 +13,22 @@ interface GithubApi {
     @GET("users/{username}")
     suspend fun getUserDetails(
         @Path("username") username: String
-    ): GithubUserResponse
+    ): Response<GithubUserResponse>
 
     @GET("users/{username}/repos")
     suspend fun getUserRepos(
         @Path("username") username: String
-    ): List<GithubRepoResponse>
+    ): Response<List<GithubRepoResponse>>
 
     @GET("repos/{username}/{repo}")
     suspend fun getRepoDetails(
         @Path("username") username: String,
         @Path("repo") repo: String
-    ): GithubRepoDetailsResponse
+    ): Response<GithubRepoDetailsResponse>
 
     @GET("repos/{username}/{repo}/tags")
     suspend fun getRepoTags(
         @Path("username") username: String,
         @Path("repo") repo: String
-    ): List<GithubTagResponse>
+    ): Response<List<GithubTagResponse>>
 }

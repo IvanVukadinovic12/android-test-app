@@ -7,11 +7,11 @@ import kotlinx.serialization.Serializable
 data class GithubRepoDetailsResponse(
 
     @SerialName("name")
-    val name: String,
+    val name: String? = null,
 
     @SerialName("forks_count")
-    val forksCount: Int,
+    val forksCount: Int? = null,
 
     @SerialName("watchers_count")
-    val watchersCount: Int
+    val watchersCount: Int? = null
 )

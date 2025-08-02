@@ -7,26 +7,17 @@ import kotlinx.serialization.Serializable
 data class GithubTagResponse(
 
     @SerialName("name")
-    val name: String,
-
-    @SerialName("zipball_url")
-    val zipballUrl: String,
-
-    @SerialName("tarball_url")
-    val tarballUrl: String,
+    val name: String? = null,
 
     @SerialName("commit")
-    val commit: GithubTagCommit,
-
-    @SerialName("node_id")
-    val nodeId: String
+    val commit: GithubTagCommit? = null
 )
 
 @Serializable
 data class GithubTagCommit(
     @SerialName("sha")
-    val sha: String,
+    val sha: String? = null,
 
     @SerialName("url")
-    val url: String
+    val url: String? = null
 )

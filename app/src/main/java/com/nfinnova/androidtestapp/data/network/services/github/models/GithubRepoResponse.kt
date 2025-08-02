@@ -7,8 +7,8 @@ import kotlinx.serialization.Serializable
 data class GithubRepoResponse(
 
     @SerialName("name")
-    val name: String,
+    val name: String? = null,
 
     @SerialName("open_issues_count")
-    val openIssuesCount: Int
+    val openIssuesCount: Int? = null
 )

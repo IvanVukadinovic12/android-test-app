@@ -7,11 +7,11 @@ import kotlinx.serialization.Serializable
 data class GithubUserResponse(
 
     @SerialName("login")
-    val login: String,
+    val login: String? = null,
 
     @SerialName("avatar_url")
-    val avatarUrl: String,
+    val avatarUrl: String? = null,
 
     @SerialName("name")
-    val name: String?
+    val name: String? = null
 )
