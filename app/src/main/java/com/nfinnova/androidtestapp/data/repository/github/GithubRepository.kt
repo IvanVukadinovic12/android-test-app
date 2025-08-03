@@ -37,9 +37,10 @@ class GithubRepository(
 
     override suspend fun getRepoTags(
         userName: String,
-        repo: String
+        repo: String,
+        perPage: Int
     ): Flow<Resource<List<GithubTag>>> = resourceFlow {
 
-        githubService.getRepoTags(userName, repo)
+        githubService.getRepoTags(userName, repo, perPage)
     }
 }

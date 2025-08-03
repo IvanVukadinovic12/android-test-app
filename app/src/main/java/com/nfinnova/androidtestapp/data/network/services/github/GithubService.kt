@@ -56,9 +56,13 @@ class GithubService(
         }
     }
 
-    override suspend fun getRepoTags(userName: String, repo: String): List<GithubTag> {
+    override suspend fun getRepoTags(
+        userName: String,
+        repo: String,
+        perPage: Int
+    ): List<GithubTag> {
 
-        val response = githubApi.getRepoTags(userName, repo)
+        val response = githubApi.getRepoTags(userName, repo, perPage)
 
         return if (response.isSuccessful) {
 

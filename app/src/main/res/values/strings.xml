@@ -13,7 +13,7 @@
     <!-- Repo Details Screen -->
     <string name="repository_details">Repository Details</string>
     <string name="back">Back</string>
-    <string name="tags_count">Tags (%1$d)</string>
+    <string name="tags">Tags</string>
     <string name="no_tags_found">No tags found</string>
     <string name="no_tags_description">This repository doesn\'t have any tags yet</string>
     <string name="forks">Forks</string>

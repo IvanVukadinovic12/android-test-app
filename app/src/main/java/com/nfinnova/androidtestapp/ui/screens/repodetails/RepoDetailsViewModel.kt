@@ -28,6 +28,10 @@ class RepoDetailsViewModel @Inject constructor(
     private val githubRepository: GithubRepositoryInterface
 ) : ViewModel() {
 
+    companion object {
+        private const val MAXIMUM_TAGS_COUNT = 100
+    }
+
     private val _uiState = MutableStateFlow(RepoDetailsUiState())
     val uiState: StateFlow<RepoDetailsUiState> = _uiState.asStateFlow()
 
@@ -113,7 +117,7 @@ class RepoDetailsViewModel @Inject constructor(
 
         viewModelScope.launch {
 
-            githubRepository.getRepoTags(userName, repoName).collect { tagsResource ->
+            githubRepository.getRepoTags(userName, repoName, MAXIMUM_TAGS_COUNT).collect { tagsResource ->
 
                 when (tagsResource) {
 
@@ -176,7 +180,4 @@ data class RepoDetailsUiState(
 
     val hasTags: Boolean
         get() = tags.isNotEmpty()
-
-    val isEmpty: Boolean
-        get() = !isLoading && !hasData && error == null
 }

@@ -15,5 +15,9 @@ interface GithubRepositoryInterface {
 
     suspend fun getRepoDetails(userName: String, repo: String): Flow<Resource<GithubRepoDetails?>>
 
-    suspend fun getRepoTags(userName: String, repo: String): Flow<Resource<List<GithubTag>>>
+    suspend fun getRepoTags(
+        userName: String,
+        repo: String,
+        perPage: Int
+    ): Flow<Resource<List<GithubTag>>>
 }

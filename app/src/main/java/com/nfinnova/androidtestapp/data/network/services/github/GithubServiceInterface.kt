@@ -13,5 +13,5 @@ interface GithubServiceInterface {
 
     suspend fun getRepoDetails(userName: String, repo: String): GithubRepoDetails?
 
-    suspend fun getRepoTags(userName: String, repo: String): List<GithubTag>
+    suspend fun getRepoTags(userName: String, repo: String, perPage: Int): List<GithubTag>
 }

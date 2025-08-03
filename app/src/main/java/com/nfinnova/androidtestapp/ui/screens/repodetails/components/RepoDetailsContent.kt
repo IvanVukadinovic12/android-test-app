@@ -2,6 +2,7 @@ package com.nfinnova.androidtestapp.ui.screens.repodetails.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -114,8 +115,10 @@ private fun RepoDetailsSuccessContent(
 ) {
     LazyColumn(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+        contentPadding = PaddingValues(bottom = 16.dp)
     ) {
+
         item {
             RepoDetailsHeader(
                 user = user,
@@ -129,7 +132,7 @@ private fun RepoDetailsSuccessContent(
 
         item {
             Text(
-                text = stringResource(R.string.tags_count, tags.size),
+                text = stringResource(R.string.tags),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
@@ -137,10 +140,13 @@ private fun RepoDetailsSuccessContent(
         }
 
         if (!hasTags) {
+
             item {
                 EmptyTagsItem()
             }
+
         } else {
+
             items(
                 items = tags,
                 key = { tag -> tag.name }
