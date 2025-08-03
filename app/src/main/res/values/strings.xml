@@ -4,6 +4,8 @@
     <!-- User Repos Screen -->
     <string name="user_repos_title">%1$s\'s Repositories</string>
     <string name="repositories">Repositories</string>
+    <string name="github_username">GitHub Username</string>
+    <string name="search">Search</string>
     <string name="open_issues">Open Issues</string>
     <string name="no_repositories_found">No repositories found</string>
     <string name="no_repositories_description">This user doesn\'t have any public repositories yet.</string>

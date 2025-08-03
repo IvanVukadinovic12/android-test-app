@@ -32,6 +32,7 @@ fun UserReposScreen(
         onRefreshClick = viewModel::onRefreshReposClicked,
         onRetryClick = viewModel::onRetryClicked,
         onRepoClick = viewModel::onUserRepoClicked,
+        onSubmitUserName = viewModel::onSubmitUserName,
         modifier = modifier
     )
 }

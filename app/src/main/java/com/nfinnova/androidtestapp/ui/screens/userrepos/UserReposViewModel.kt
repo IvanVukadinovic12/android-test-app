@@ -17,6 +17,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+private const val DEFAULT_USER_NAME = "octocat"
+
 sealed class UserReposEvent {
 
     data class NavigateToRepoDetails(
@@ -38,7 +40,7 @@ class UserReposViewModel @Inject constructor(
 
     init {
 
-        loadUserRepos("octocat")
+        loadUserRepos(DEFAULT_USER_NAME)
     }
 
     private fun loadUserRepos(userName: String) {
@@ -46,6 +48,7 @@ class UserReposViewModel @Inject constructor(
         _uiState.update { it.copy(userName = userName) }
 
         viewModelScope.launch {
+
             githubRepository.getUserRepos(userName).collect { resource ->
                 when (resource) {
                     is Resource.Loading -> {
@@ -81,8 +84,6 @@ class UserReposViewModel @Inject constructor(
 
     fun onUserRepoClicked(repo: GithubRepo) {
 
-        _uiState.update { it.copy(selectedRepo = repo) }
-
         viewModelScope.launch {
 
             _events.emit(
@@ -108,19 +109,10 @@ class UserReposViewModel @Inject constructor(
         }
     }
 
-    fun onUserChanged(userName: String) {
-
-        if (userName != _uiState.value.userName) {
-
-            _uiState.update {
-
-                it.copy(
-                    userName = userName,
-                    repos = emptyList(),
-                    error = null,
-                    selectedRepo = null
-                )
-            }
+    fun onSubmitUserName(inputUserName: String) {
+        val trimmedUserName = inputUserName.trim()
+        if (trimmedUserName.isNotEmpty()) {
+            loadUserRepos(trimmedUserName)
         }
     }
 }
@@ -129,18 +121,12 @@ data class UserReposUiState(
     val isLoading: Boolean = false,
     val repos: List<GithubRepo> = emptyList(),
     val error: AppError? = null,
-    val userName: String = "",
-    val selectedRepo: GithubRepo? = null
+    val userName: String = ""
 ) {
+
     val hasRepos: Boolean
         get() = repos.isNotEmpty()
 
-    val isEmpty: Boolean
-        get() = !isLoading && repos.isEmpty() && error == null
-
     val hasError: Boolean
         get() = error != null
-
-    val hasSelection: Boolean
-        get() = selectedRepo != null
 }
