@@ -19,21 +19,20 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-
-        // Default BuildConfig fields
-        buildConfigField "String", "BASE_URL", "\"https://api.github.com/\""
     }
 
     buildTypes {
 
+        def GITHUB_BASE_URL = '"https://api.github.com/"'
+
         debug {
-            buildConfigField "String", "BASE_URL", "\"https://api.github.com/\""
+            buildConfigField "String", "GITHUB_BASE_URL", GITHUB_BASE_URL
         }
 
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            buildConfigField "String", "BASE_URL", "\"https://api.github.com/\""
+            buildConfigField "String", "GITHUB_BASE_URL", GITHUB_BASE_URL
         }
     }
     compileOptions {

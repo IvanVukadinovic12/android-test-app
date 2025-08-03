@@ -1,14 +1,16 @@
 package com.nfinnova.androidtestapp.data.network.config
 
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
-import com.nfinnova.androidtestapp.BuildConfig
+import com.nfinnova.androidtestapp.data.network.config.NetworkSettings.DEFAULT_CONNECTION_TIMEOUT
+import com.nfinnova.androidtestapp.data.network.config.NetworkSettings.DEFAULT_READ_TIMEOUT
+import com.nfinnova.androidtestapp.data.network.config.NetworkSettings.DEFAULT_WRITE_TIMEOUT
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import okhttp3.logging.HttpLoggingInterceptor.Level.BODY
 import retrofit2.Retrofit
-import java.util.concurrent.TimeUnit
+import java.util.concurrent.TimeUnit.SECONDS
 
 class RetrofitBuilder(
     private val connectivityInterceptor: ConnectivityInterceptor
@@ -22,10 +24,9 @@ class RetrofitBuilder(
         OkHttpClient.Builder()
             .addInterceptor(HttpLoggingInterceptor().setLevel(BODY))
             .addInterceptor(connectivityInterceptor)
-            .connectTimeout(30, TimeUnit.SECONDS)
-            .readTimeout(30, TimeUnit.SECONDS)
-            .writeTimeout(30, TimeUnit.SECONDS)
-            .callTimeout(30, TimeUnit.SECONDS)
+            .connectTimeout(DEFAULT_CONNECTION_TIMEOUT, SECONDS)
+            .readTimeout(DEFAULT_READ_TIMEOUT, SECONDS)
+            .writeTimeout(DEFAULT_WRITE_TIMEOUT, SECONDS)
             .build()
     }
 
@@ -38,9 +39,9 @@ class RetrofitBuilder(
         allowSpecialFloatingPointValues = true
     }
 
-    val retrofit: Retrofit by lazy {
-        Retrofit.Builder()
-            .baseUrl(BuildConfig.BASE_URL)
+    fun buildRetrofit(baseUrl: String): Retrofit {
+        return Retrofit.Builder()
+            .baseUrl(baseUrl)
             .addConverterFactory(json.asConverterFactory(contentType))
             .client(okHttpClient)
             .build()

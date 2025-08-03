@@ -1,11 +1,11 @@
 package com.nfinnova.androidtestapp.data.network
 
-import com.nfinnova.androidtestapp.BuildConfig.BASE_URL
+import com.nfinnova.androidtestapp.BuildConfig.GITHUB_BASE_URL
 
 class UrlProvider : UrlProviderInterface {
 
-    override fun baseUrl(): String {
+    override fun githubBaseUrl(): String {
 
-        return BASE_URL
+        return GITHUB_BASE_URL
     }
 }
