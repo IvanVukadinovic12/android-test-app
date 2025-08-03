@@ -6,6 +6,5 @@ data class GithubTag(
 )
 
 data class GithubTagCommit(
-    val sha: String,
-    val url: String
+    val sha: String
 )

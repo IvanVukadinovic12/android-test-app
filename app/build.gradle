@@ -21,19 +21,19 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         // Default BuildConfig fields
-        buildConfigField "String", "BASE_URL", "\"https://jsonplaceholder.typicode.com/\""
+        buildConfigField "String", "BASE_URL", "\"https://api.github.com/\""
     }
 
     buildTypes {
 
         debug {
-            buildConfigField "String", "BASE_URL", "\"https://jsonplaceholder.typicode.com/\""
+            buildConfigField "String", "BASE_URL", "\"https://api.github.com/\""
         }
 
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            buildConfigField "String", "BASE_URL", "\"https://api.yourproduction.com/\""
+            buildConfigField "String", "BASE_URL", "\"https://api.github.com/\""
         }
     }
     compileOptions {
@@ -72,7 +72,15 @@ dependencies {
 
     // Hilt dependencies
     implementation libs.hilt.android
+    implementation libs.hilt.navigation.compose
     kapt libs.hilt.compiler
+
+    // ViewModel dependencies
+    implementation libs.androidx.lifecycle.viewmodel.ktx
+    implementation libs.androidx.lifecycle.viewmodel.compose
+
+    // Navigation dependencies
+    implementation libs.androidx.navigation.compose
 
     // Retrofit dependencies
     implementation libs.retrofit

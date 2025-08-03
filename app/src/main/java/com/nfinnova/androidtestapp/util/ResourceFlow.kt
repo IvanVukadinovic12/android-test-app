@@ -1,5 +1,6 @@
 package com.nfinnova.androidtestapp.util
 
+import com.nfinnova.androidtestapp.domain.errors.toAppError
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 
@@ -17,6 +18,6 @@ inline fun <T> resourceFlow(
 
     } catch (t: Throwable) {
 
-        emit(Resource.Error(t.toString()))
+        emit(Resource.Error(t.toAppError()))
     }
 }

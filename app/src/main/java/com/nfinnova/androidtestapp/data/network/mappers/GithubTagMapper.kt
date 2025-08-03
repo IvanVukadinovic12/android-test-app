@@ -23,8 +23,7 @@ fun GithubTagCommitResponse?.toGithubTagCommit(): GithubTagCommit? {
     return this?.let {
 
         GithubTagCommit(
-            sha = sha.orEmpty(),
-            url = url.orEmpty()
+            sha = sha.orEmpty()
         )
     }
 }
