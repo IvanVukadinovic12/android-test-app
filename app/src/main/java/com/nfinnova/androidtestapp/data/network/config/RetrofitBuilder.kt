@@ -17,10 +17,12 @@ class RetrofitBuilder(
 ) {
 
     companion object {
+
         private const val JSON_FILE_TYPE = "application/json"
     }
 
     private val okHttpClient: OkHttpClient by lazy {
+
         OkHttpClient.Builder()
             .addInterceptor(HttpLoggingInterceptor().setLevel(BODY))
             .addInterceptor(connectivityInterceptor)
@@ -33,6 +35,7 @@ class RetrofitBuilder(
     private val contentType = JSON_FILE_TYPE.toMediaType()
 
     private val json = Json {
+
         ignoreUnknownKeys = true
         coerceInputValues = true
         encodeDefaults = true
@@ -40,6 +43,7 @@ class RetrofitBuilder(
     }
 
     fun buildRetrofit(baseUrl: String): Retrofit {
+
         return Retrofit.Builder()
             .baseUrl(baseUrl)
             .addConverterFactory(json.asConverterFactory(contentType))

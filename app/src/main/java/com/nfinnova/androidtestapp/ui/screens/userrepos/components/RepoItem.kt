@@ -26,14 +26,17 @@ fun RepoItem(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+
     Card(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
+
         Column(
             modifier = Modifier.padding(16.dp)
         ) {
+
             Text(
                 text = repo.name,
                 style = MaterialTheme.typography.titleMedium,
@@ -47,6 +50,7 @@ fun RepoItem(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                
                 Text(
                     text = stringResource(R.string.open_issues),
                     style = MaterialTheme.typography.bodyMedium,

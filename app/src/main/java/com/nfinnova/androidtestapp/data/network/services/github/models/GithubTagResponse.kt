@@ -15,6 +15,7 @@ data class GithubTagResponse(
 
 @Serializable
 data class GithubTagCommit(
+
     @SerialName("sha")
     val sha: String? = null
 )

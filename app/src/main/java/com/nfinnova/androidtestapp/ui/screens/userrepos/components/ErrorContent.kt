@@ -23,6 +23,7 @@ fun ErrorContent(
     onRetryClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    
     Column(
         modifier = modifier.padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -58,7 +59,7 @@ fun ErrorContent(
 private fun ErrorContentNetworkPreview() {
     AndroidTestAppTheme {
         ErrorContent(
-            error = AppError.NetworkError("No network connection"),
+            error = AppError.ConnectivityError("No network connection"),
             onRetryClick = {}
         )
     }

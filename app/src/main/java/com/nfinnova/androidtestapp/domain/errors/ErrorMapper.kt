@@ -1,12 +1,15 @@
 package com.nfinnova.androidtestapp.domain.errors
 
+import com.nfinnova.androidtestapp.data.network.config.NoConnectivityException
+import com.nfinnova.androidtestapp.domain.errors.AppError.ConnectivityError
+import com.nfinnova.androidtestapp.domain.errors.AppError.TimeoutError
+import com.nfinnova.androidtestapp.domain.errors.AppError.UnknownError
 import kotlinx.serialization.json.Json
 import retrofit2.HttpException
-import java.io.IOException
 import java.net.SocketTimeoutException
 
 private const val TIMEOUT_ERROR_MESSAGE = "Request timed out"
-private const val NETWORK_ERROR_MESSAGE = "No network connection"
+private const val CONNECTIVITY_ERROR_MESSAGE = "No internet connection"
 private const val UNKNOWN_ERROR_MESSAGE = "An unexpected error occurred"
 private const val HTTP_ERROR_FORMAT = "HTTP %d: %s"
 
@@ -19,10 +22,10 @@ fun Throwable.toAppError(): AppError {
 
     return when (this) {
 
-        is SocketTimeoutException -> AppError.TimeoutError(TIMEOUT_ERROR_MESSAGE)
-        is IOException -> AppError.NetworkError(NETWORK_ERROR_MESSAGE)
-        is HttpException -> toAppError()
-        else -> AppError.UnknownError(UNKNOWN_ERROR_MESSAGE)
+        is SocketTimeoutException  -> TimeoutError(TIMEOUT_ERROR_MESSAGE)
+        is NoConnectivityException -> ConnectivityError(message ?: CONNECTIVITY_ERROR_MESSAGE)
+        is HttpException           -> toAppError()
+        else                       -> UnknownError(UNKNOWN_ERROR_MESSAGE)
     }
 }
 

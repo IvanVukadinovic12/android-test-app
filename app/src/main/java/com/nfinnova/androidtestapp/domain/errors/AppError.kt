@@ -5,10 +5,11 @@ sealed class AppError {
     abstract val message: String
 
     companion object {
+
         private const val DEFAULT_UNKNOWN_ERROR_MESSAGE = "An unexpected error occurred"
     }
 
-    data class NetworkError(
+    data class ConnectivityError(
         override val message: String
     ) : AppError()
 

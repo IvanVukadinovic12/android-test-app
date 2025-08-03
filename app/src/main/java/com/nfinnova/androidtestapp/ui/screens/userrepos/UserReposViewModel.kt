@@ -19,14 +19,6 @@ import javax.inject.Inject
 
 private const val DEFAULT_USER_NAME = "octocat"
 
-sealed class UserReposEvent {
-
-    data class NavigateToRepoDetails(
-        val userName: String,
-        val repoName: String
-    ) : UserReposEvent()
-}
-
 @HiltViewModel
 class UserReposViewModel @Inject constructor(
     private val githubRepository: GithubRepositoryInterface
@@ -50,17 +42,24 @@ class UserReposViewModel @Inject constructor(
         viewModelScope.launch {
 
             githubRepository.getUserRepos(userName).collect { resource ->
+
                 when (resource) {
+
                     is Resource.Loading -> {
+
                         _uiState.update { currentState ->
+
                             currentState.copy(
                                 isLoading = true,
                                 error = null
                             )
                         }
                     }
+
                     is Resource.Success -> {
+
                         _uiState.update { currentState ->
+
                             currentState.copy(
                                 isLoading = false,
                                 repos = resource.data,
@@ -69,7 +68,9 @@ class UserReposViewModel @Inject constructor(
                         }
                     }
                     is Resource.Error -> {
+
                         _uiState.update { currentState ->
+
                             currentState.copy(
                                 isLoading = false,
                                 error = resource.error,
@@ -96,6 +97,7 @@ class UserReposViewModel @Inject constructor(
     }
 
     fun onRefreshReposClicked() {
+
         val currentUserName = _uiState.value.userName
         if (currentUserName.isNotEmpty()) {
             loadUserRepos(currentUserName)
@@ -103,6 +105,7 @@ class UserReposViewModel @Inject constructor(
     }
 
     fun onRetryClicked() {
+
         val currentUserName = _uiState.value.userName
         if (currentUserName.isNotEmpty()) {
             loadUserRepos(currentUserName)
@@ -110,6 +113,7 @@ class UserReposViewModel @Inject constructor(
     }
 
     fun onSubmitUserName(inputUserName: String) {
+
         val trimmedUserName = inputUserName.trim()
         if (trimmedUserName.isNotEmpty()) {
             loadUserRepos(trimmedUserName)
@@ -129,4 +133,12 @@ data class UserReposUiState(
 
     val hasError: Boolean
         get() = error != null
+}
+
+sealed class UserReposEvent {
+
+    data class NavigateToRepoDetails(
+        val userName: String,
+        val repoName: String
+    ) : UserReposEvent()
 }

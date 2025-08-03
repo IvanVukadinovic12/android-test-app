@@ -29,7 +29,7 @@ object GithubServiceModule {
         urlProvider: UrlProviderInterface
     ): Retrofit {
 
-        return retrofitBuilder.buildRetrofit(urlProvider.githubBaseUrl())
+        return retrofitBuilder.buildRetrofit(baseUrl = urlProvider.githubBaseUrl())
     }
 
     @Provides

@@ -32,15 +32,18 @@ fun TagsList(
             modifier = modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
+
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+
                 Text(
                     text = "No tags found",
                     style = MaterialTheme.typography.titleMedium,
                     textAlign = TextAlign.Center
                 )
+                
                 Text(
                     text = "This repository doesn't have any tags yet",
                     style = MaterialTheme.typography.bodyMedium,

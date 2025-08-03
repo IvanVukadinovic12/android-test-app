@@ -24,12 +24,13 @@ fun RepoDetailsScreen(
     }
 
     LaunchedEffect(viewModel) {
+
         viewModel.events.collect { event ->
+
             when (event) {
-                is RepoDetailsEvent.OnBackClicked -> {
-                    onBackClick()
-                }
-                null -> { /* No event */ }
+
+                is RepoDetailsEvent.OnBackClicked -> onBackClick()
+                null                              -> { /* No event */ }
             }
         }
     }

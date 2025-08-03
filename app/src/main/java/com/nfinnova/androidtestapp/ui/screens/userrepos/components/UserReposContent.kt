@@ -48,14 +48,20 @@ fun UserReposContent(
     onSubmitUserName: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
+
     Scaffold(
         topBar = {
+
             TopAppBar(
                 title = {
+
                     Text(
                         text = if (uiState.userName.isNotEmpty()) {
+
                             stringResource(R.string.user_repos_title, uiState.userName)
+
                         } else {
+
                             stringResource(R.string.repositories)
                         }
                     )
@@ -63,10 +69,13 @@ fun UserReposContent(
             )
         },
         floatingActionButton = {
+
             if (!uiState.isLoading && uiState.hasRepos) {
+
                 FloatingActionButton(
                     onClick = onRefreshClick
                 ) {
+
                     Icon(
                         imageVector = Icons.Filled.Refresh,
                         contentDescription = null
@@ -153,10 +162,13 @@ private fun UserReposContentSection(
     onRepoClick: (GithubRepo) -> Unit,
     modifier: Modifier = Modifier
 ) {
+
     Box(modifier = modifier) {
 
         when {
+
             uiState.hasError -> {
+
                 ErrorContent(
                     error = uiState.error ?: AppError.UnknownError(),
                     onRetryClick = onRetryClick,
@@ -165,21 +177,23 @@ private fun UserReposContentSection(
             }
 
             uiState.isLoading -> {
+
                 LoadingContent(
                     modifier = Modifier.fillMaxSize()
                 )
             }
 
             uiState.hasRepos -> {
+
                 ReposContent(
                     repos = uiState.repos,
-                    isLoading = false,
                     onRepoClick = onRepoClick,
                     modifier = Modifier.fillMaxSize()
                 )
             }
 
             else -> {
+                
                 EmptyContent(
                     modifier = Modifier.fillMaxSize()
                 )
@@ -248,7 +262,7 @@ private fun UserReposContentErrorPreview() {
                 userName = "octocat",
                 repos = emptyList(),
                 isLoading = false,
-                error = AppError.NetworkError("Network error occurred")
+                error = AppError.ConnectivityError("Network error occurred")
             ),
             onRefreshClick = {},
             onRetryClick = {},

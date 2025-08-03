@@ -69,6 +69,7 @@ fun RepoDetailsContent(
             when {
 
                 uiState.hasError -> {
+
                     RepoDetailsErrorContent(
                         error = uiState.error ?: AppError.UnknownError(),
                         onRetryClick = onRetryClick,
@@ -77,15 +78,17 @@ fun RepoDetailsContent(
                 }
 
                 uiState.isLoading -> {
+
                     RepoDetailsLoadingContent(
                         modifier = Modifier.fillMaxSize()
                     )
                 }
 
                 uiState.hasData -> {
+
                     RepoDetailsSuccessContent(
-                        user = uiState.user!!,
-                        repoDetails = uiState.repoDetails!!,
+                        user = uiState.user,
+                        repoDetails = uiState.repoDetails,
                         tags = uiState.tags,
                         hasTags = uiState.hasTags,
                         modifier = Modifier.fillMaxSize()
@@ -107,8 +110,8 @@ fun RepoDetailsContent(
 
 @Composable
 private fun RepoDetailsSuccessContent(
-    user: GithubUser,
-    repoDetails: GithubRepoDetails,
+    user: GithubUser?,
+    repoDetails: GithubRepoDetails?,
     tags: List<GithubTag>,
     hasTags: Boolean,
     modifier: Modifier = Modifier
@@ -120,6 +123,7 @@ private fun RepoDetailsSuccessContent(
     ) {
 
         item {
+
             RepoDetailsHeader(
                 user = user,
                 repoDetails = repoDetails,
@@ -131,6 +135,7 @@ private fun RepoDetailsSuccessContent(
         }
 
         item {
+
             Text(
                 text = stringResource(R.string.tags),
                 style = MaterialTheme.typography.titleLarge,
@@ -151,6 +156,7 @@ private fun RepoDetailsSuccessContent(
                 items = tags,
                 key = { tag -> tag.name }
             ) { tag ->
+
                 TagItem(
                     tag = tag,
                     modifier = Modifier.padding(horizontal = 16.dp)

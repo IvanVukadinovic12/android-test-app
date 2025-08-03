@@ -23,11 +23,13 @@ fun RepoDetailsErrorContent(
     onRetryClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+
     Column(
         modifier = modifier.padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
+
         Text(
             text = stringResource(R.string.error_occurred),
             style = MaterialTheme.typography.headlineSmall,
@@ -46,6 +48,7 @@ fun RepoDetailsErrorContent(
         Button(
             onClick = onRetryClick
         ) {
+            
             Text(text = stringResource(R.string.retry))
         }
     }
@@ -56,7 +59,7 @@ fun RepoDetailsErrorContent(
 private fun RepoDetailsErrorContentNetworkPreview() {
     AndroidTestAppTheme {
         RepoDetailsErrorContent(
-            error = AppError.NetworkError("No network connection"),
+            error = AppError.ConnectivityError("No network connection"),
             onRetryClick = {}
         )
     }

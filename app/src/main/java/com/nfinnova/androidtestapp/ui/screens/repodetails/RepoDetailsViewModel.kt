@@ -19,16 +19,13 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-sealed class RepoDetailsEvent {
-    object OnBackClicked : RepoDetailsEvent()
-}
-
 @HiltViewModel
 class RepoDetailsViewModel @Inject constructor(
     private val githubRepository: GithubRepositoryInterface
 ) : ViewModel() {
 
     companion object {
+
         private const val MAXIMUM_TAGS_COUNT = 100
     }
 
@@ -56,20 +53,26 @@ class RepoDetailsViewModel @Inject constructor(
                 when (userResource) {
 
                     is Resource.Loading -> {
+
                         _uiState.update { currentState ->
+
                             currentState.copy(isLoading = true, error = null)
                         }
                     }
 
                     is Resource.Success -> {
+
                         _uiState.update { currentState ->
+
                             currentState.copy(user = userResource.data)
                         }
                         loadRepositoryDetails(userName, repoName)
                     }
 
                     is Resource.Error -> {
+
                         _uiState.update { currentState ->
+
                             currentState.copy(
                                 isLoading = false,
                                 error = userResource.error
@@ -89,19 +92,21 @@ class RepoDetailsViewModel @Inject constructor(
 
                 when (repoResource) {
 
-                    is Resource.Loading -> {
-                        // Keep the loading state
-                    }
+                    is Resource.Loading -> { /*Keep the loading state*/ }
 
                     is Resource.Success -> {
+
                         _uiState.update { currentState ->
+
                             currentState.copy(repoDetails = repoResource.data)
                         }
                         loadRepositoryTags(userName, repoName)
                     }
 
                     is Resource.Error -> {
+
                         _uiState.update { currentState ->
+
                             currentState.copy(
                                 isLoading = false,
                                 error = repoResource.error
@@ -121,12 +126,12 @@ class RepoDetailsViewModel @Inject constructor(
 
                 when (tagsResource) {
 
-                    is Resource.Loading -> {
-                        // Keep the loading state
-                    }
+                    is Resource.Loading -> { /* Keep the loading state*/ }
 
                     is Resource.Success -> {
+
                         _uiState.update { currentState ->
+
                             currentState.copy(
                                 isLoading = false,
                                 tags = tagsResource.data,
@@ -136,7 +141,9 @@ class RepoDetailsViewModel @Inject constructor(
                     }
 
                     is Resource.Error -> {
+
                         _uiState.update { currentState ->
+
                             currentState.copy(
                                 isLoading = false,
                                 error = tagsResource.error
@@ -149,14 +156,18 @@ class RepoDetailsViewModel @Inject constructor(
     }
 
     fun onRetryClicked() {
+
         val currentState = _uiState.value
         if (currentState.userName.isNotEmpty() && currentState.repoName.isNotEmpty()) {
+
             loadRepoDetails(currentState.userName, currentState.repoName)
         }
     }
 
     fun onBackClicked() {
+
         viewModelScope.launch {
+
             _events.emit(RepoDetailsEvent.OnBackClicked)
         }
     }
@@ -180,4 +191,8 @@ data class RepoDetailsUiState(
 
     val hasTags: Boolean
         get() = tags.isNotEmpty()
+}
+
+sealed class RepoDetailsEvent {
+    data object OnBackClicked : RepoDetailsEvent()
 }

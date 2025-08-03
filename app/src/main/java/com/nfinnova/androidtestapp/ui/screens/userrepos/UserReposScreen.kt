@@ -14,14 +14,20 @@ fun UserReposScreen(
     viewModel: UserReposViewModel = hiltViewModel(),
     onNavigateToRepoDetails: (userName: String, repoName: String) -> Unit
 ) {
+
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     LaunchedEffect(viewModel) {
+
         viewModel.events.collect { event ->
+
             when (event) {
+
                 is UserReposEvent.NavigateToRepoDetails -> {
+
                     onNavigateToRepoDetails(event.userName, event.repoName)
                 }
+
                 null -> { /* No event */ }
             }
         }

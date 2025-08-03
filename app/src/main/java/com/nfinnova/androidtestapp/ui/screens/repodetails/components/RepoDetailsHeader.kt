@@ -35,8 +35,8 @@ import com.nfinnova.androidtestapp.ui.theme.AndroidTestAppTheme
 
 @Composable
 fun RepoDetailsHeader(
-    user: GithubUser,
-    repoDetails: GithubRepoDetails,
+    user: GithubUser?,
+    repoDetails: GithubRepoDetails?,
     modifier: Modifier = Modifier
 ) {
 
@@ -57,7 +57,7 @@ fun RepoDetailsHeader(
             ) {
 
                 SubcomposeAsyncImage(
-                    model = user.avatarUrl,
+                    model = user?.avatarUrl.orEmpty(),
                     contentDescription = null,
                     modifier = Modifier
                         .size(48.dp)
@@ -82,13 +82,13 @@ fun RepoDetailsHeader(
                 Column {
 
                     Text(
-                        text = user.name ?: user.login,
+                        text = user?.name ?: user?.login ?: "",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
 
                     Text(
-                        text = stringResource(R.string.username_handle, user.login),
+                        text = stringResource(R.string.username_handle, user?.login.orEmpty()),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -96,7 +96,7 @@ fun RepoDetailsHeader(
             }
 
             Text(
-                text = repoDetails.name,
+                text = repoDetails?.name.orEmpty(),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
@@ -110,13 +110,13 @@ fun RepoDetailsHeader(
                 StatItem(
                     icon = Icons.Default.PlayArrow,
                     label = stringResource(R.string.forks),
-                    count = repoDetails.forksCount
+                    count = repoDetails?.forksCount ?: 0
                 )
 
                 StatItem(
                     icon = Icons.Default.FavoriteBorder,
                     label = stringResource(R.string.watchers),
-                    count = repoDetails.watchersCount
+                    count = repoDetails?.watchersCount ?: 0
                 )
             }
         }
