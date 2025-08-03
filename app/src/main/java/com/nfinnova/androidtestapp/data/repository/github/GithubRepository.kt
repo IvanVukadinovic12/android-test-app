@@ -13,12 +13,17 @@ class GithubRepository(
     private val githubService: GithubServiceInterface
 ) : GithubRepositoryInterface {
 
-    override suspend fun getUserDetails(userName: String): Flow<Resource<GithubUser?>> = resourceFlow {
+    override suspend fun getUserDetails(
+        userName: String
+    ): Flow<Resource<GithubUser?>> = resourceFlow {
 
         githubService.getUserDetails(userName)
     }
 
-    override suspend fun getUserRepos(userName: String): Flow<Resource<List<GithubRepo>>> = resourceFlow {
+    override suspend fun getUserRepos(
+        userName: String
+    ): Flow<Resource<List<GithubRepo>>> = resourceFlow {
+
         githubService.getUserRepos(userName)
     }
 
@@ -34,6 +39,7 @@ class GithubRepository(
         userName: String,
         repo: String
     ): Flow<Resource<List<GithubTag>>> = resourceFlow {
+
         githubService.getRepoTags(userName, repo)
     }
 }

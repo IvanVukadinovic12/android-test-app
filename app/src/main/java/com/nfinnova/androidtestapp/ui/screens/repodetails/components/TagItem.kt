@@ -16,10 +16,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.nfinnova.androidtestapp.R
 import com.nfinnova.androidtestapp.domain.models.GithubTag
 import com.nfinnova.androidtestapp.domain.models.GithubTagCommit
 import com.nfinnova.androidtestapp.ui.theme.AndroidTestAppTheme
@@ -62,8 +64,9 @@ fun TagItem(
                 )
 
                 tag.commit?.let { commit ->
+
                     Text(
-                        text = "SHA: ${commit.sha}",
+                        text = commit.toShaText(),
                         style = MaterialTheme.typography.bodySmall,
                         fontFamily = FontFamily.Monospace,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -72,6 +75,12 @@ fun TagItem(
             }
         }
     }
+}
+
+@Composable
+private fun GithubTagCommit.toShaText(): String {
+
+    return stringResource(R.string.commit_sha, sha.take(10))
 }
 
 @Preview(showBackground = true)

@@ -18,6 +18,8 @@
     <string name="no_tags_description">This repository doesn\'t have any tags yet</string>
     <string name="forks">Forks</string>
     <string name="watchers">Watchers</string>
+    <string name="username_handle">\@%1$s</string>
+    <string name="commit_sha">SHA: %1$s</string>
 
     <!-- Error -->
     <string name="retry">Retry</string>
